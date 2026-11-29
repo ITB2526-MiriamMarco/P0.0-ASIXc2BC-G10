@@ -2,6 +2,10 @@
 
 ## - Introducció
 
+Aquesta màquina ens servirà per fer tres rols, el rol de router, enroutar tot el tràfic provinent de fora cap a els serveis de la DMZ, denegar la conexió de la xarxa DMZ a la Intrane i servir com a Firewall.
+El rol de servidor DNS el qual és qui s'encarrega de traduix les IPs a noms.
+I per últim el rol de DHCP el qual dona automàticament les IPs als ordinadors de la xarxa Intranet.
+
 # Configuración del Router, DHCP, DNS y Cortafuegos (`nftables`)
 
 En el router **R-N10**, se configura el enrutamiento IPv4, los servicios DHCP y DNS (`bind9`), y el filtrado de paquetes con `nftables` definiendo las políticas de paso y bloqueo entre las zonas de red (**WAN**, **Intranet** y **DMZ**), integrando las reglas de NAT/enmascaramiento para mantener la salida a Internet.
