@@ -50,6 +50,12 @@ Fig. Accés des de un dels clients.
 
 Ara per exemple anem a inserir una nova dada i podrem observar com efectivament es queda reflexat al servidor BBDD.
 
+![Metiondo datos](./Imatges/Sprint1/WEB/W08-Insercció-de-dada.png)
+
+![Datos metidos](./Imatges/Sprint1/WEB/W09-Dades-inserides.png)
+
+![Datos proyectados](./Imatges/Sprint1/WEB/W10-Dades-projectades.png)
+
 ---
 
 [← 03 - Router + DNS + DHCP](<03 - Router + DNS + DHCP.md>) -------------------------------------------------------------------------------------------------- [05 - Servidor de BBDD →](<05 - Servidor de BBDD.md>)
