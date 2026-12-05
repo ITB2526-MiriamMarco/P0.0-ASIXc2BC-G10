@@ -40,7 +40,7 @@ Ara creem un usuari el qual només es pot utilitzar desde la IP del servidor web
 ![Creació de usuari mysql](./Imatges/Sprint1/BBDD/BD06-Creació-d'usuari.png)
 Fig. Creació d'usuari exclusiu per al servidor Web.
 
-![Permisos usuari myslq](./Imatges/Sprint1/BBDD/BD07-Permisos-a-l'usuari.png)
+![Permisos usuari myslq](./Imatges/Sprint1/BBDD/BD07-Permisos-al-usuari.png)
 Fig. Assignació de permisos a l'usuari *bchecker*.
 
 ### Descàrrega i importació de l'arxiu CSV
@@ -61,6 +61,7 @@ Fig. Canvi a la configuració de MYSQL.
 Ara per importar l'arxiu CSV a la taula que hem creat abans utilitzem la comanda *LOAD DATA LOCAL INFILE* amb els paràmetres necessaris per determinar a quina taula s'importa tot i com es separen les dades.
 
 ![Importació del CSV](./Imatges/Sprint1/BBDD/BD11-Importació-CSV.png)
+Fig. Importació del CSV a la base de dades.
 
 I per últim, per verificar que s'han afegit de manera correcta les dades a la taula, i que el servidor Web té accés a la base de dades ens ficarem desde l'usuari del servidor Web amb el paràmetre *-h* per indicar el servidor de base de dades, i el paràmetre *-u* per indicar a l'usuari amb el que anem a ficar-nos, en aquest cas, bchecker. Després d'haver-nos ficat exitòsament amb l'usuari utilitzem la comanda *SELECT* per veure totes les dades.
 
