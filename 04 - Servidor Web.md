@@ -39,7 +39,7 @@ I observem com ficant en el nostre cas a "http://localhost/index.php" o en el ca
 
 ![Akceso desde el propio web](./Imatges/Sprint1/WEB/W06-Accés-propi.png)
 
-![Akkceso desde otra maquina](./Imatges/Sprint1/WEB/W07-Accés-desde-client.png)
+![Akkceso desde otra maquina](./Imatges/Sprint1/WEB/W07-Accés-desde-otra-maquina.png)
 
 Ara per exemple anem a inserir una nova dada i podrem observar com efectivament es queda reflexat al servidor BBDD.
 
