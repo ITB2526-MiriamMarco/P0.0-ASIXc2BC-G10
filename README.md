@@ -15,4 +15,6 @@ Fet per Gerard Romero i Miriam Marcó.
 
 [06 - Clients Windows i Linux](<06 - Clients Windows i Linux.md>)
 
+[Check-list](<Check-list.md>)
+
 [Bibliografia](<Bibliografia.md>)
