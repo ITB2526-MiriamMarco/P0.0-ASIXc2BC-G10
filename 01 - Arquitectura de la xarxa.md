@@ -3,7 +3,6 @@
 ## Antiga arquitectura de la xarxa
 
 ![Imatge antiga Xarxa](./Imatges/Sprint1/Altres/Antiga_infraestructura.jpg)
-Fig. 1.1. Antiga arquitectura de la nostra xarxa.
 
 La nostra xarxa es separa en tres parts, la part d’accés a internet, la xarxa dmz i la xarxa intranet.
 
@@ -23,7 +22,6 @@ La **xarxa intranet** és la xarxa que conté els serveis privats, és a dir, qu
 Després d'analitzar la infraestructura inicial, es van identificar diverses oportunitats de millora orientades a simplificar l'arquitectura, centralitzant alguns serveis i 
 
 ![Imatge Xarxa Actualitzada](./Imatges/Sprint1/Altres/Nova_infraestructura.jpg)
-Fig. 1.2. Nova arquitectura de la nostra xarxa
 
 La connexió amb Internet es realitza a través d'una Xarxa NAT, que proporciona accés a l'exterior als diferents sistemes de la infraestructura. Entre aquesta xarxa i la resta de la infraestructura s'ha implementat un firewall, encarregat de filtrar el trànsit entrant i sortint segons les regles de seguretat definides.
 
