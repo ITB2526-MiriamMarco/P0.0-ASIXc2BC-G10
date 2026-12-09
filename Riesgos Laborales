@@ -1,0 +1,75 @@
+# Plan de Prevención de Riesgos Laborales y Técnicos (PRL) — Proyecto P0.0-ASIXc2BC-G10
+
+## 1. Objeto y Alcance
+Este documento establece la identificación, evaluación y planificación preventiva de los riesgos laborales y técnicos inherentes al diseño, despliegue, configuración y auditoría de la infraestructura de red y aplicación web del **Grupo 10 (ASIXc2BC)**, gestionada bajo metodología **Scrum** (90 horas distribuidas en 3 Sprints con seguimiento en **ProofHub**) sobre la plataforma virtual **IsardVDI**.
+
+El alcance cubre tanto las condiciones ergonómicas y de seguridad física de los puestos de trabajo como la integridad operativa de los nodos desplegados:
+* **Router y Servicios Centrales (`R-N10`):** Enrutamiento IPv4, cortafuegos por zonas con `nftables` (WAN, Intranet y DMZ), servidor DHCP (`isc-dhcp-server`) y servidor DNS (`bind9` para la zona `empresa.local`).
+* **Servidores DMZ:** Servidor Web Nginx + PHP (`W-N10` — `192.168.10.11`) y Servidor de Bases de Datos MySQL (`B-N10` — `192.168.10.12`, base de datos `escoles`).
+* **Intranet y Clientes:** Servidor FTP (`F-N10` — `192.168.20.13`), Cliente Windows (`PCW-N10` — `192.168.20.20` / DHCP `.31`) y Cliente Linux (`PCL-N10` — `192.168.20.21` / DHCP `.32`).
+
+---
+
+## 2. Evaluación de Riesgos Laborales (Puestos de Desarrollo y Administración de Sistemas)
+
+| Código | Riesgo Identificado | Actividad / Origen en el Proyecto | Probabilidad | Severidad | Nivel de Riesgo |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **RL-01** | **Trastornos musculoesqueléticos (TME)** | Uso intensivo de ordenador durante las 90 horas del proyecto (configuración de VMs en IsardVDI, programación PHP/SQL y redacción de documentación Markdown). | Media | Media | **Moderado** |
+| **RL-02** | **Fatiga visual y cefaleas** | Lectura prolongada de consolas de comandos, archivos de configuración (`/etc/nftables.conf`, `named.conf`, `index.php`) y tablas de datos CSV/SQL con brillo o iluminación inadecuados. | Media | Baja | **Tolerable** |
+| **RL-03** | **Riesgo eléctrico (contactos directos/indirectos)** | Conexión y desconexión de equipos informáticos, regletas de alimentación, cargadores y puntos de red en el aula técnica. | Baja | Alta | **Moderado** |
+| **RL-04** | **Caídas al mismo nivel y tropiezos** | Presencia de cables de red Ethernet o cables de alimentación cruzando zonas de paso entre puestos del equipo. | Baja | Media | **Tolerable** |
+| **RL-05** | **Fatiga mental, sobrecarga y estrés por plazos** | Presión en los cierres de **Sprint 1, 2 y 3**, resolución de incidencias críticas de enrutamiento/firewall o fallos en la auditoría final (`bchecker`). | Media | Media | **Moderado** |
+
+---
+
+## 3. Evaluación de Riesgos Técnicos y Operativos de la Infraestructura
+
+| Código | Riesgo Técnico | Causa / Escenario en la Arquitectura G10 | Probabilidad | Impacto | Nivel |
+| :--- | :--- | :--- | :---: | :---: | :---: |
+| **RT-01** | **Corte total de conectividad o aislamiento de administración** | Error de sintaxis o política `drop` mal aplicada en `/etc/nftables.conf` de `R-N10`, o convivencia de tablas residuales de `iptables-nft` bloqueando el tráfico entre `Intranet` y `DMZ`. | Media | Alto | **Alto** |
+| **RT-02** | **Exposición no autorizada de la Intranet o BBDD** | Fallo en las reglas de aislamiento de `nftables` que permita conexiones desde la DMZ (`W-N10` / `B-N10`) hacia la Intranet (`192.168.20.0/24`), o permisos excesivos en MySQL más allá de `W-N10`. | Baja | Muy Alto | **Moderado** |
+| **RT-03** | **Pérdida de configuraciones o corrupción de máquinas virtuales** | Modificación errónea de archivos críticos (`netplan`, `dhcpd.conf`, `db.empresa.local`, `mysqld.cnf`) o fallo de sesión/almacenamiento en **IsardVDI**. | Baja | Alto | **Moderado** |
+| **RT-04** | **Inconsistencia en la base de datos `escoles` o error en carga CSV** | Corrupción de caracteres (`utf8mb4`), duplicidad de registros o fallo en `LOAD DATA LOCAL INFILE` al importar los 2.709 registros de equipamientos educativos de Barcelona. | Media | Medio | **Moderado** |
+| **RT-05** | **Fuga de credenciales o claves SSH en el repositorio GitHub** | Subida accidental de claves privadas de la *Deploy Key* o contraseñas de administración al repositorio remoto durante el flujo `git add / commit / push`. | Baja | Alto | **Moderado** |
+
+---
+
+## 4. Plan de Acción y Medidas Preventivas
+
+### 4.1. Medidas de Prevención de Riesgos Laborales
+* **Ergonomía postural (RL-01):** Regular la altura de la silla y pantalla para mantener la espalda apoyada en el respaldo, antebrazos a 90° sobre la mesa y borde superior del monitor a la altura de los ojos (45–60 cm de distancia).
+* **Higiene visual (RL-02):** Ajustar el contraste y temperatura de color de las terminales (temas oscuros con alto contraste), evitar reflejos directos sobre la pantalla y aplicar pausas visuales de 5 minutos cada hora de trabajo continuo.
+* **Seguridad eléctrica y orden en el aula (RL-03, RL-04):** Revisar el estado de enchufes y regletas antes de conectar equipos, evitar sobrecargas y mantener todo el cableado de red y corriente recogido bajo las mesas fuera de las zonas de tránsito.
+* **Gestión de carga y planificación ágil (RL-05):** Distribuir las tareas equitativamente en **ProofHub** por sprints quincenales según especialidad (Miriam en infraestructura/seguridad, Gerard en web/BBDD/GitHub y Nahuel en seguimiento/documentación/servicios), realizando revisiones periódicas para evitar cuellos de botella en la entrega final.
+
+### 4.2. Medidas de Prevención Técnica y Contingencia
+* **Validación sintáctica y limpieza de cortafuegos (RT-01, RT-02):**
+  * Ejecutar `sudo nft --check --file /etc/nftables.conf` antes de recargar el cortafuegos y purgar reglas antiguas (`iptables -F` / `iptables -t nat -F`) para evitar conflictos duales.
+  * Verificar mediante matriz de pruebas (`ping`, `curl`, `tcpdump`) que la **Intranet** accede a **DMZ** y **WAN**, mientras que **DMZ -> Intranet** queda bloqueado y MySQL solo acepta conexiones desde `192.168.10.11`.
+* **Copias de seguridad, instantáneas y control de versiones (RT-03, RT-04):**
+  * Utilizar una plantilla base estandarizada en **IsardVDI** con el usuario `bchecker` (`bchecker121`) y realizar copias `.bak` antes de editar ficheros de sistema.
+  * Mantener respaldo del dataset `taula_escoles.csv` y volcado SQL (`mysqldump`) de la base de datos `escoles` antes de probar operaciones de inserción o borrado desde `index.php`.
+* **Seguridad en Git y despliegue continuo (RT-05):**
+  * Configurar autenticación mediante **Deploy Key SSH** de solo lectura en `W-N10` para desplegar cambios con `git pull`, manteniendo las claves privadas exclusivamente en `~/.ssh/` con permisos `600` y excluidas del árbol de trabajo mediante `.gitignore`.
+
+---
+
+## 5. Medios y Recursos Necesarios
+
+| Categoría | Medios y Recursos Asignados |
+| :--- | :--- |
+| **Equipamiento Ergonómico y Físico** | Puestos informáticos con sillas regulables, monitores antirreflejos, teclados/ratones ergonómicos, canalización de cableado y tomas eléctricas protegidas mediante diferencial y magnetotérmico en el aula. |
+| **Plataforma e Infraestructura Virtual** | Entorno **IsardVDI** (tarjetas de red aisladas `ITB315` Intranet, `ITB316` DMZ y `Default` NAT) con capacidad de clonación y restauración de VMs. |
+| **Herramientas de Gestión y Control** | **ProofHub** (gestión de backlog, sprints y control de horas), **GitHub** (control de versiones en Markdown e imágenes, *Deploy Keys* SSH) y repositorio documental estructurado (`letras/` e `imagenes/`). |
+| **Herramientas de Auditoría y Diagnóstico** | Utilidades de verificación (`nft --check`, `named-checkzone`, `tcpdump`, `ip neigh`, `curl`, `journalctl`) y checklist de validación cruzada entre nodos (`PCW-N10`, `PCL-N10`, `W-N10`, `B-N10`, `F-N10`). |
+
+---
+
+## 6. Asignación de Responsables del Plan PRL
+
+| Rol en el Proyecto | Integrante Responsable | Responsabilidades Específicas de Prevención |
+| :--- | :--- | :--- |
+| **Infraestructura, Enrutamiento y Seguridad Perimetral** | **Miriam** | Garantizar la validación previa de reglas `nftables` en `R-N10`, auditar el aislamiento entre zonas (DMZ/Intranet), verificar el cumplimiento transversal del usuario `bchecker` en todos los nodos y coordinar las pruebas de integración de cierre de sprint. |
+| **Datos, Servidor Web/FTP y Despliegue Git** | **Gerard** | Asegurar la integridad de los datos en MySQL (`B-N10`), proteger las claves SSH (*Deploy Key*) en `W-N10`, mantener la estructura limpia del repositorio GitHub y validar la seguridad de la aplicación web PHP. |
+| **Gestión de Proyecto, Documentación y Servicios Base** | **Nahuel** | Supervisar el ritmo de trabajo y reparto equilibrado de cargas en **ProofHub** para prevenir fatiga/estrés en el equipo, mantener actualizada la documentación técnica en Markdown y verificar la estabilidad de servicios base. |
+| **Supervisión y Auditoría Académica** | **Profesorado M17 / Aula Técnica** | Velar por las condiciones ergonómicas, eléctricas y ambientales del laboratorio técnico y auditar el cumplimiento del plan de prevención en las entregas P0.2 y PF. |
